@@ -1,0 +1,23 @@
+<%- include("layout", { body: `
+  <h3>Dashboard</h3>
+
+  <form method="POST" action="/logout">
+    <button type="submit">Logout</button>
+  </form>
+
+  <p>
+    <a href="/fund">Fund</a>
+    <a href="/transfer">Transfer</a>
+    <a href="/withdraw">Withdraw</a>
+    <a href="/transactions">Transactions</a>
+  </p>
+
+  ${wallet ? `
+    <p><b>Wallet Balance:</b> ₦${wallet.balance}</p>
+  ` : `
+    <p>No wallet yet.</p>
+    <form method="POST" action="/wallet/create">
+      <button type="submit">Create Wallet</button>
+    </form>
+  `}
+` }) %>

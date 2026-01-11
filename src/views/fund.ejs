@@ -1,0 +1,15 @@
+<%- include("layout", { body: `
+  <h3>Fund Wallet</h3>
+  <p><b>Balance:</b> ₦${wallet ? wallet.balance : 0}</p>
+
+  ${error ? `<p style="color:red;">${error}</p>` : ""}
+  ${success ? `<p style="color:green;">${success}</p>` : ""}
+
+  <form method="POST" action="/fund">
+    <input name="amount" placeholder="Amount" />
+    <br /><br />
+    <button type="submit">Fund</button>
+  </form>
+
+  <p><a href="/dashboard">Back</a></p>
+` }) %>

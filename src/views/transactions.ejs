@@ -1,0 +1,14 @@
+<%- include("layout", { body: `
+  <h3>Transaction History</h3>
+  <p><a href="/dashboard">Back</a></p>
+
+  <p><b>Balance:</b> ₦${wallet ? wallet.balance : 0}</p>
+
+  <ul>
+    ${(tx || []).map(t => `
+      <li>
+        ${t.type} | ₦${t.amount} | ${t.note || ""} | ${new Date(t.createdAt).toLocaleString()}
+      </li>
+    `).join("")}
+  </ul>
+` }) %>

@@ -1,0 +1,8 @@
+<%- include("layout", { body: `
+  <p>Welcome. Use the links below.</p>
+  <p>
+    <a href="/signup">Signup</a>
+    <a href="/login">Login</a>
+    ${userId ? '<a href="/dashboard">Dashboard</a>' : ''}
+  </p>
+` }) %>

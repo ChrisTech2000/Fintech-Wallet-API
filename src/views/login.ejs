@@ -1,0 +1,14 @@
+<%- include("layout", { body: `
+  <h3>Login</h3>
+  ${error ? `<p style="color:red;">${error}</p>` : ""}
+  <form method="POST" action="/login">
+    <input name="email" placeholder="Email" />
+    <br /><br />
+    <input name="password" type="password" placeholder="Password" />
+    <br /><br />
+    <button type="submit">Login</button>
+  </form>
+  <p><a href="/signup">Go to Signup</a></p>
+  <p><a href="/forgot-password">Forgot password?</a></p>
+
+` }) %>
